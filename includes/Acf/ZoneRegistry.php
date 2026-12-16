@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace CinqWpMcp\Acf;
 
 use CinqWpMcp\Config\Config;
+use CinqWpMcp\Support\Text;
 use CinqWpMcp\Terms\TermsRepository;
 use WP_Error;
 
@@ -444,14 +445,14 @@ final class ZoneRegistry {
 				continue;
 			}
 
-			$types[ $type->name ] = (string) ( $type->labels->singular_name ?? $type->name );
+			$types[ $type->name ] = Text::plain( (string) ( $type->labels->singular_name ?? $type->name ) );
 		}
 
 		foreach ( Config::strings( 'settings.postTypes.include' ) as $name ) {
 			$type = get_post_type_object( $name );
 
 			if ( $type && ! empty( $type->show_ui ) && ! isset( $types[ $name ] ) ) {
-				$types[ $name ] = (string) ( $type->labels->singular_name ?? $name );
+				$types[ $name ] = Text::plain( (string) ( $type->labels->singular_name ?? $name ) );
 			}
 		}
 
@@ -522,7 +523,7 @@ final class ZoneRegistry {
 
 					$label = is_string( $labels[ $id ] ?? null )
 						? $labels[ $id ]
-						: (string) ( $field['label'] ?? $id );
+						: Text::plain( (string) ( $field['label'] ?? $id ) );
 
 					$found[ $id ] = $id === $path
 						? new Zone( $id, $field, $group, $post_types, $options_pages, $label )

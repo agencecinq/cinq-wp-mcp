@@ -14,6 +14,7 @@ use CinqWpMcp\Acf\SchemaBuilder;
 use CinqWpMcp\Acf\Zone;
 use CinqWpMcp\Acf\ZoneRegistry;
 use CinqWpMcp\Config\Config;
+use CinqWpMcp\Support\Text;
 use CinqWpMcp\Templates\TemplateLibrary;
 use WP_Error;
 
@@ -191,7 +192,7 @@ final class Discovery {
 
 			$block = array(
 				'name'   => (string) $name,
-				'label'  => (string) ( $layout['label'] ?? $name ),
+				'label'  => Text::plain( (string) ( $layout['label'] ?? $name ) ),
 				'fields' => $fields,
 			) + self::annotation( (string) $name );
 
@@ -267,7 +268,7 @@ final class Discovery {
 					}
 
 					$schemas[ $name ] = array(
-						'label'  => (string) ( $found['layout']['label'] ?? $name ),
+						'label'  => Text::plain( (string) ( $found['layout']['label'] ?? $name ) ),
 						'zone'   => $found['zone']->id,
 						'schema' => SchemaBuilder::from_fields( $found['layout']['sub_fields'] ?? array() ),
 					) + self::annotation( $name );

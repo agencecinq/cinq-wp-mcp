@@ -179,6 +179,12 @@ The harness loads real theme ACF registrations from `tests/fixtures/` — the st
 
 == Changelog ==
 
+= 2.5.1 =
+* Labels and names come back as plain text: field, layout and choice labels, post type, zone, menu and options page labels, and term names no longer carry HTML entities (`d&rsquo;étiquettes`, `Guides &amp; outils`). A client showed them as they were, or wrote them back. HTML content keeps its markup.
+* The rich text schema says spans with a color style are kept, as the WordPress editor writes them.
+* A draft's `modified` date is no longer `0000-00-00 00:00:00`.
+* `delete-content` says "trashed", not "trashd".
+
 = 2.5.0 =
 * `seo.focus_keyphrase` reads and writes the Yoast SEO focus keyphrase of a post, the phrase its content analysis checks the post against. Filling it on many pages no longer needs the admin.
 

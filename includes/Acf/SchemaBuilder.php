@@ -10,6 +10,8 @@ declare( strict_types = 1 );
 
 namespace CinqWpMcp\Acf;
 
+use CinqWpMcp\Support\Text;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -135,7 +137,7 @@ final class SchemaBuilder {
 			case 'wysiwyg':
 				return array(
 					'type'        => 'string',
-					'description' => 'Rich text. Accepts HTML (p, strong, em, ul, ol, li, a).',
+					'description' => 'Rich text. HTML as the WordPress editor writes it (p, strong, em, ul, ol, li, a, span with a color style), filtered by wp_kses_post.',
 				);
 
 			case 'number':
@@ -247,7 +249,7 @@ final class SchemaBuilder {
 
 		if ( is_array( $choices ) ) {
 			foreach ( $choices as $value => $label ) {
-				$labels[] = sprintf( '%s = %s', $value, is_scalar( $label ) ? (string) $label : $value );
+				$labels[] = sprintf( '%s = %s', $value, is_scalar( $label ) ? Text::plain( (string) $label ) : $value );
 			}
 		}
 
@@ -427,13 +429,13 @@ final class SchemaBuilder {
 	private static function describe( array $field ): string {
 		$parts = array();
 
-		$label = trim( (string) ( $field['label'] ?? '' ) );
+		$label = trim( Text::plain( (string) ( $field['label'] ?? '' ) ) );
 
 		if ( '' !== $label ) {
 			$parts[] = rtrim( $label, '.' ) . '.';
 		}
 
-		$instructions = trim( wp_strip_all_tags( (string) ( $field['instructions'] ?? '' ) ) );
+		$instructions = trim( Text::plain( wp_strip_all_tags( (string) ( $field['instructions'] ?? '' ) ) ) );
 
 		if ( '' !== $instructions ) {
 			$parts[] = $instructions;
