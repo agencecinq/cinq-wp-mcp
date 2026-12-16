@@ -384,6 +384,10 @@ function wp_kses_post( string $html ): string {
 	return $html;
 }
 
+function get_gmt_from_date( string $date_string, string $format = 'Y-m-d H:i:s' ): string {
+	return gmdate( $format, (int) strtotime( $date_string . ' UTC' ) );
+}
+
 function wp_json_encode( $data, int $flags = 0 ) {
 	return json_encode( $data, $flags );
 }

@@ -16,6 +16,7 @@ use CinqWpMcp\Acf\ValueMapper;
 use CinqWpMcp\Acf\ZoneRegistry;
 use CinqWpMcp\Config\Config;
 use CinqWpMcp\Content\ContentRepository;
+use CinqWpMcp\Support\Text;
 use WP_Error;
 use WP_Term;
 
@@ -153,7 +154,7 @@ final class TermsRepository {
 		return array(
 			'id'          => $term->term_id,
 			'taxonomy'    => $term->taxonomy,
-			'name'        => $term->name,
+			'name'        => Text::plain( $term->name ),
 			'slug'        => $term->slug,
 			'description' => $term->description,
 			'parent'      => $term->parent,

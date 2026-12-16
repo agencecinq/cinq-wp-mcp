@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace CinqWpMcp\Abilities;
 
 use CinqWpMcp\Content\MediaRepository;
+use CinqWpMcp\Support\Text;
 use CinqWpMcp\Terms\TermsRepository;
 use WP_Error;
 
@@ -213,7 +214,7 @@ final class Library {
 					'items' => array_map(
 						static fn( $term ): array => array(
 							'id'     => $term->term_id,
-							'name'   => $term->name,
+							'name'   => Text::plain( $term->name ),
 							'slug'   => $term->slug,
 							'count'  => $term->count,
 							'parent' => $term->parent,

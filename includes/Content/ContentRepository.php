@@ -15,6 +15,7 @@ use CinqWpMcp\Acf\ValueMapper;
 use CinqWpMcp\Acf\Zone;
 use CinqWpMcp\Acf\ZoneRegistry;
 use CinqWpMcp\Seo\Seo;
+use CinqWpMcp\Support\Text;
 use WP_Error;
 use WP_Post;
 use WP_Query;
@@ -242,15 +243,18 @@ final class ContentRepository {
 		switch ( $mode ) {
 			case 'restore':
 				$result = wp_untrash_post( $post_id );
+				$done   = 'restored';
 				break;
 
 			case 'delete':
 				$result = wp_delete_post( $post_id, true );
+				$done   = 'deleted';
 				break;
 
 			case 'trash':
 			default:
 				$result = wp_trash_post( $post_id );
+				$done   = 'trashed';
 				break;
 		}
 
@@ -262,7 +266,7 @@ final class ContentRepository {
 			'id'      => $post_id,
 			'mode'    => $mode,
 			'status'  => 'delete' === $mode ? 'deleted' : get_post_status( $post_id ),
-			'message' => sprintf( 'Content %d was %sd.', $post_id, $mode ),
+			'message' => sprintf( 'Content %d was %s.', $post_id, $done ),
 		);
 	}
 
@@ -527,7 +531,7 @@ final class ContentRepository {
 			$terms[ $taxonomy ] = array_map(
 				static fn( $term ) => array(
 					'id'   => $term->term_id,
-					'name' => $term->name,
+					'name' => Text::plain( $term->name ),
 					'slug' => $term->slug,
 				),
 				$attached
@@ -566,7 +570,7 @@ final class ContentRepository {
 			'parent'      => $post->post_parent,
 			'menu_order'  => $post->menu_order,
 			'template'    => (string) get_post_meta( $post->ID, '_wp_page_template', true ),
-			'modified'    => $post->post_modified_gmt,
+			'modified'    => '0000-00-00 00:00:00' === $post->post_modified_gmt ? get_gmt_from_date( $post->post_modified ) : $post->post_modified_gmt,
 			'block_count' => self::block_count( $post ),
 		);
 	}

@@ -16,6 +16,7 @@ use CinqWpMcp\Acf\ValueMapper;
 use CinqWpMcp\Acf\ZoneRegistry;
 use CinqWpMcp\Config\Config;
 use CinqWpMcp\Content\ContentRepository;
+use CinqWpMcp\Support\Text;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -80,7 +81,7 @@ final class OptionsRepository {
 		foreach ( self::pages() as $slug => $page ) {
 			$summaries[] = array(
 				'options_page' => (string) $slug,
-				'title'        => (string) ( $page['page_title'] ?? $page['menu_title'] ?? $slug ),
+				'title'        => Text::plain( (string) ( $page['page_title'] ?? $page['menu_title'] ?? $slug ) ),
 				'fields'       => array_values(
 					array_filter(
 						array_map(
@@ -142,7 +143,7 @@ final class OptionsRepository {
 
 		return array(
 			'options_page' => $slug,
-			'title'        => (string) ( $page['page_title'] ?? $slug ),
+			'title'        => Text::plain( (string) ( $page['page_title'] ?? $slug ) ),
 			'fields'       => $values,
 			'zones'        => array_keys( ZoneRegistry::for_options_page( $slug ) ),
 		);

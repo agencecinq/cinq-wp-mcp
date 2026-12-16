@@ -11,6 +11,7 @@ declare( strict_types = 1 );
 namespace CinqWpMcp\Menus;
 
 use CinqWpMcp\Config\Config;
+use CinqWpMcp\Support\Text;
 use WP_Error;
 use WP_Post;
 use WP_Term;
@@ -50,7 +51,7 @@ final class MenuRepository {
 
 			$locations[] = array(
 				'location' => (string) $location,
-				'label'    => (string) $label,
+				'label'    => Text::plain( (string) $label ),
 				'menu_id'  => isset( $assigned[ $location ] ) && (int) $assigned[ $location ] > 0 ? (int) $assigned[ $location ] : null,
 			);
 		}
@@ -468,7 +469,7 @@ final class MenuRepository {
 
 		return array(
 			'id'        => $menu->term_id,
-			'name'      => $menu->name,
+			'name'      => Text::plain( $menu->name ),
 			'slug'      => $menu->slug,
 			'count'     => (int) $menu->count,
 			'locations' => $locations,
